@@ -8,13 +8,13 @@
 
 | Компонент | Назначение |
 |---|---|
-| `race-web` | SPA-приложение на TypeScript (frontend-фреймворк не выбран) |
-| `race-core` | Java-приложение на Spring Boot, модульный монолит; бизнес-логика и проверка прав доступа |
+| `race-web` | SPA-приложение на TypeScript + React (сборка — Vite) |
+| `race-core` | Java 25 LTS + Spring Boot 4, модульный монолит; бизнес-логика и проверка прав доступа |
 | PostgreSQL | Хранение бизнес-данных |
 | Nginx | Reverse proxy и раздача статических файлов frontend |
 | Docker Compose | Локальная инфраструктура и первоначальное production-развёртывание |
 
-Взаимодействие frontend и backend — через REST API; контракт описывается через OpenAPI. Отдельный BFF не предусмотрен. Проект размещён в одном GitHub-репозитории `rc-race-analytics` (monorepo); приложения `race-core` и `race-web` имеют независимые зависимости, процессы сборки, тестирования и Docker-образы.
+Взаимодействие frontend и backend — через REST API; контракт описывается через OpenAPI (code-first, см. [ADR-004](docs/architecture/decisions/ADR-004-code-first-api.md)). Отдельный BFF не предусмотрен. Проект размещён в одном GitHub-репозитории `rc-race-analytics` (monorepo); приложения `race-core` и `race-web` имеют независимые зависимости, процессы сборки, тестирования и Docker-образы.
 
 ## Структура репозитория
 
@@ -28,6 +28,7 @@ rc-race-analytics/
 ├── docs/             # документация
 ├── .github/          # конфигурация GitHub
 ├── compose.yaml      # Docker Compose
+├── AGENTS.md         # правила работы AI-агентов
 └── README.md
 ```
 
@@ -37,22 +38,36 @@ rc-race-analytics/
 
 - [Обзор архитектуры](docs/architecture/overview.md) — общая картина системы, границы, диаграммы контекста и High-Level.
 - [Компоненты](docs/architecture/components.md) — ответственность компонентов, их взаимодействие и функциональные области.
-- [Развёртывание](docs/architecture/deployment.md) — схемы локального и production-развёртывания.
+- [Технологический стек](docs/architecture/technology-stack.md) — принятый стек приложений и инфраструктуры.
+- [Безопасность](docs/architecture/security.md) — аутентификация, авторизация, защита и диаграммы потоков токенов.
+- [Развёртывание](docs/architecture/deployment.md) — режимы локальной работы, CI/CD и схемы production-развёртывания.
 - [ADR-001: SPA + Core API без BFF](docs/architecture/decisions/ADR-001-spa-core-api.md) — принятое архитектурное решение.
 - [ADR-002: Monorepo](docs/architecture/decisions/ADR-002-monorepo.md) — принятое решение о размещении проекта в одном репозитории.
+- [ADR-003: Модульный монолит](docs/architecture/decisions/ADR-003-modular-monolith.md) — организация `race-core`: Package by Feature и публичные контракты модулей.
+- [ADR-004: Code-first OpenAPI](docs/architecture/decisions/ADR-004-code-first-api.md) — способ ведения REST-контракта.
+- [ADR-005: Аутентификация](docs/architecture/decisions/ADR-005-authentication.md) — собственная аутентификация на Spring Security.
 
 ### Требования
 
 - [Видение продукта](docs/requirements/vision.md) — концепция, цели и границы продукта.
-- [Бэклог](docs/requirements/backlog.md) — предварительный перечень функциональности.
+- [MVP](docs/requirements/mvp.md) — состав MVP и критерий готовности.
+- [Бэклог](docs/requirements/backlog.md) — дорожная карта (V0–V5) и перечень функциональности.
+
+### Разработка
+
+- [Соглашения backend](docs/development/backend-guidelines.md) — код и работа с БД в `race-core`.
+- [Соглашения frontend](docs/development/frontend-guidelines.md) — организация кода и состояние в `race-web`.
+- [Git workflow](docs/development/git-workflow.md) — ветки, коммиты, Pull Request и версионирование.
+- [AI-assisted development](docs/development/ai-assisted-development.md) — распределение ответственности и правила работы агентов.
+- [AGENTS.md](AGENTS.md) — общие правила работы AI-агентов в репозитории.
 
 ## Правила ведения документации
 
-- Принятые решения, предварительные предложения и открытые вопросы помечаются явно в каждом документе.
-- Конкретные версии Java, Spring Boot, PostgreSQL и frontend-фреймворк не фиксируются до отдельного решения (см. открытые вопросы в [overview](docs/architecture/overview.md)).
-- Детальная схема БД, классы, список REST endpoints и программный код в эту документацию не входят.
-- Новые обязательные инфраструктурные компоненты не добавляются без обоснования; Redis, Kafka, Kubernetes и прочие компоненты рассматриваются как Potential (потенциальное развитие), а не как стартовая архитектура.
+- Принятые решения, предварительные предложения, будущие улучшения и открытые вопросы помечаются явно в каждом документе.
+- Основные версии зафиксированы: Java 25 LTS и Spring Boot 4; конкретные версии остальных зависимостей и PostgreSQL определяются при инициализации приложений (см. [technology-stack.md](docs/architecture/technology-stack.md)).
+- Детальная схема БД, конкретные REST endpoints и программный код в эту документацию не входят.
+- Новые обязательные инфраструктурные компоненты не добавляются без обоснования; Redis, Kafka, Kubernetes и прочие компоненты рассматриваются как потенциальное развитие, а не как стартовая архитектура.
 
 ## Статус проекта
 
-Проект находится на стадии архитектурного проектирования. Код приложений (`race-core`, `race-web`) ещё не инициализирован.
+Проект находится на стадии технического проектирования: архитектурные решения и технологический стек зафиксированы в документации. Код приложений (`race-core`, `race-web`) ещё не инициализирован (этап V0).
