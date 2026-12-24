@@ -46,4 +46,5 @@
 
 ## Областные AGENTS.md
 
-`race-core/AGENTS.md` и `race-web/AGENTS.md` будут созданы при инициализации приложений и уточнят правила для соответствующего приложения.
+- [race-core/AGENTS.md](race-core/AGENTS.md) — создан при инициализации backend-приложения; уточняет правила работы с `race-core`.
+- `race-web/AGENTS.md` будет создан при инициализации frontend-приложения и уточнит правила работы с `race-web`.
