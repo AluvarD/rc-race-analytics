@@ -18,7 +18,7 @@
 
 ## Структура репозитория
 
-Предварительная структура (каталог `race-core` инициализирован; остальные каталоги будут созданы по мере развития проекта):
+Предварительная структура (каталоги `race-core` и `.github` созданы; остальные каталоги будут созданы по мере развития проекта):
 
 ```text
 rc-race-analytics/
@@ -26,7 +26,7 @@ rc-race-analytics/
 ├── race-web/         # TypeScript frontend (SPA)
 ├── infrastructure/   # конфигурация инфраструктуры
 ├── docs/             # документация
-├── .github/          # конфигурация GitHub
+├── .github/          # конфигурация GitHub (backend CI workflow)
 ├── compose.yaml      # Docker Compose
 ├── AGENTS.md         # правила работы AI-агентов
 └── README.md
@@ -74,7 +74,20 @@ rc-race-analytics/
 
 - Backend-приложение `race-core` инициализировано: Java 25, Spring Boot 4.2.1, Maven Wrapper, Spring MVC и Spring Boot Actuator.
 - Сборка и базовый тест Spring-контекста успешно выполнены; endpoint `/actuator/health` возвращает статус `UP`.
-- Frontend (`race-web`), база данных, бизнес-модули, Docker и CI/CD пока не реализованы.
+- Backend CI реализован через GitHub Actions (workflow `.github/workflows/backend-ci.yml`, см. ниже); первый запуск в GitHub Actions ещё не выполнялся, работоспособность workflow не подтверждена.
+- Frontend (`race-web`), база данных, бизнес-модули, Docker, frontend CI, публикация контейнерных образов и CD пока не реализованы.
+
+### Backend CI
+
+Backend CI реализован через GitHub Actions. Источник истины для конфигурации — сам workflow [`.github/workflows/backend-ci.yml`](.github/workflows/backend-ci.yml); ниже приведены только ключевые сведения.
+
+- **Автоматический запуск**: push в `main` и Pull Request в `main` с фильтрацией по путям — workflow запускается только при изменениях в `race-core/**` или в файле самого workflow. Изменения других частей monorepo (например, `race-web` или документации) backend-сборку не запускают: backend CI независим от frontend-приложения.
+- **Ручной запуск**: через `workflow_dispatch`.
+- **Окружение сборки**: Linux-раннер (`ubuntu-latest`), JDK 25 (Temurin, `actions/setup-java`), Maven Wrapper из каталога `race-core`; включено кеширование Maven-зависимостей (`cache: maven`, `cache-dependency-path: race-core/pom.xml`).
+- **Фактическая команда сборки**: `./mvnw --batch-mode --no-transfer-progress clean verify` (выполняется в рабочем каталоге `race-core`).
+- **Безопасность и параллельность**: минимальные права `contents: read`; concurrency-группа с отменой устаревших запусков (`cancel-in-progress: true`).
+
+Статус: workflow реализован, но в GitHub Actions ещё не запускался — утверждать, что CI успешно прошёл проверку, нельзя.
 
 ### Сборка и запуск `race-core`
 
