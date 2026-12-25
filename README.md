@@ -74,7 +74,7 @@ rc-race-analytics/
 
 - Backend-приложение `race-core` инициализировано: Java 25, Spring Boot 4.2.1, Maven Wrapper, Spring MVC и Spring Boot Actuator.
 - Сборка и базовый тест Spring-контекста успешно выполнены; endpoint `/actuator/health` возвращает статус `UP`.
-- Backend CI реализован через GitHub Actions (workflow `.github/workflows/backend-ci.yml`, см. ниже); первый запуск в GitHub Actions ещё не выполнялся, работоспособность workflow не подтверждена.
+- Backend CI реализован через GitHub Actions (workflow `.github/workflows/backend-ci.yml`, см. ниже). Работоспособность подтверждена успешным выполнением сборки и тестов в GitHub Actions.
 - Frontend (`race-web`), база данных, бизнес-модули, Docker, frontend CI, публикация контейнерных образов и CD пока не реализованы.
 
 ### Backend CI
@@ -87,7 +87,6 @@ Backend CI реализован через GitHub Actions. Источник ис
 - **Фактическая команда сборки**: `./mvnw --batch-mode --no-transfer-progress clean verify` (выполняется в рабочем каталоге `race-core`).
 - **Безопасность и параллельность**: минимальные права `contents: read`; concurrency-группа с отменой устаревших запусков (`cancel-in-progress: true`).
 
-Статус: workflow реализован, но в GitHub Actions ещё не запускался — утверждать, что CI успешно прошёл проверку, нельзя.
 
 ### Сборка и запуск `race-core`
 

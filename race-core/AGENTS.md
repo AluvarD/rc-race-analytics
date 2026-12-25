@@ -138,7 +138,7 @@ Backend-приложение RC Race Analytics. Этот файл уточняе
 
 ## 5. Межмодульное взаимодействие
 
-(**принято**, см. [ADR-003](../docs/architecture/decisions/ADR-003-modular-monolith.md)). Правила применяются по мере создания бизнес-модулей; Spring Modulith пока не подключён. Backend CI реализован в виде workflow GitHub Actions ([`../.github/workflows/backend-ci.yml`](../.github/workflows/backend-ci.yml)), но первый запуск ещё не выполнялся, а архитектурные проверки в него пока не входят — они будут добавлены после подключения Spring Modulith.
+(**принято**, см. [ADR-003](../docs/architecture/decisions/ADR-003-modular-monolith.md)). Правила применяются по мере создания бизнес-модулей; Spring Modulith пока не подключён. Backend CI реализован в виде workflow GitHub Actions ([`../.github/workflows/backend-ci.yml`](../.github/workflows/backend-ci.yml)), но архитектурные проверки в него пока не входят — они будут добавлены после подключения Spring Modulith.
 
 - Межмодульное взаимодействие — через явно определённые публичные контракты.
 - Прямые обращения к репозиториям, сущностям и внутренним сервисам другого модуля запрещены.
@@ -274,7 +274,7 @@ Testcontainers, JaCoCo и Spring Modulith пока не подключены —
   - `./mvnw test` — только тесты.
 - Основная конфигурация Spring Boot хранится в `application.yaml`.
 - Секреты не хранятся в Git; конфигурация окружения передаётся извне — через внешнюю конфигурацию и переменные окружения.
-- Backend CI (GitHub Actions, workflow [`.github/workflows/backend-ci.yml`](../.github/workflows/backend-ci.yml) в корне репозитория): запускается при push в `main` и Pull Request в `main` с изменениями в `race-core/**` или в самом файле workflow и по ручному запуску (`workflow_dispatch`); раннер `ubuntu-latest`, JDK 25 (Temurin), Maven Wrapper с кешированием зависимостей; команда сборки — `./mvnw --batch-mode --no-transfer-progress clean verify` из каталога `race-core`. Workflow реализован, но в GitHub Actions ещё не запускался; подробности — в README.md.
+- Backend CI (GitHub Actions, workflow [`.github/workflows/backend-ci.yml`](../.github/workflows/backend-ci.yml) в корне репозитория): запускается при push в `main` и Pull Request в `main` с изменениями в `race-core/**` или в самом файле workflow и по ручному запуску (`workflow_dispatch`); раннер `ubuntu-latest`, JDK 25 (Temurin), Maven Wrapper с кешированием зависимостей; команда сборки — `./mvnw --batch-mode --no-transfer-progress clean verify` из каталога `race-core`. Подробности — в [README.md](../README.md).
 
 ---
 
